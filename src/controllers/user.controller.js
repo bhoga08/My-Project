@@ -70,10 +70,11 @@ const loginUser = async (req, res) => {
     const { accessToken, refreshToken } = await generateAccessAndRefreshToken(user._id);
 
     const options = {
-      httpOnly: true,
-      secure: true,
-      sameSite: "none",
-    };
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+  path: "/",
+};
 
     return res
       .status(200)
@@ -99,10 +100,12 @@ const logoutUser = async (req, res) => {
       $unset: { refreshToken: 1 },
     });
 
-    const options = {
-      httpOnly: true,
-      secure: true,
-    };
+   const options = {
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+  path: "/",
+};
 
     return res
       .status(200)
@@ -133,9 +136,11 @@ const refreshAccessToken = async (req, res) => {
     const { accessToken, refreshToken: newRefreshToken } = await generateAccessAndRefreshToken(user._id);
 
     const options = {
-      httpOnly: true,
-      secure: true,
-    };
+  httpOnly: true,
+  secure: true,
+  sameSite: "none",
+  path: "/",
+};
 
     return res
       .status(200)
