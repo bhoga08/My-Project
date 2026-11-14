@@ -1,3 +1,4 @@
+
 require('dotenv').config();
 const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
@@ -26,11 +27,19 @@ const userSchema = new Schema({
     unique: true,
     trim: true
   },
+
   role: {
-  type: String,
-  enum: ["user", "admin"],
-  default: "user",
-},
+    type: String,
+    enum: ["user", "admin"],
+    default: "user"
+  },
+
+  // Store refresh token in database
+  refreshToken: {
+    type: String,
+    default: null
+  }
+
 }, { timestamps: true });
 
 // Hash password before saving
@@ -43,12 +52,12 @@ userSchema.pre('save', async function (next) {
   next();
 });
 
-// Method to compare passwords
+// Compare passwords
 userSchema.methods.isPasswordCorrect = async function (password) {
   return await bcrypt.compare(password, this.password);
 };
 
-// Method to generate access token
+// Generate access token
 userSchema.methods.generateAccessToken = function () {
   return jwt.sign(
     {
@@ -63,7 +72,7 @@ userSchema.methods.generateAccessToken = function () {
   );
 };
 
-// Method to generate refresh token
+// Generate refresh token
 userSchema.methods.generateRefreshToken = function () {
   return jwt.sign(
     {
